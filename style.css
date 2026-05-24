@@ -1,0 +1,994 @@
+/* --- Bases & Couleurs Taxi --- */
+:root {
+    --bg-dark: #0d0d00;
+    --panel-dark: #1a1a00;
+    --panel-mid: #252500;
+    --text-light: #fff8dc;
+    --taxi-yellow: #ffd700;
+    --taxi-amber: #ffaa00;
+    --taxi-gold: #f5c518;
+    --taxi-cyan: #7fffd4;
+    --rp-red: #e74c3c;
+    --rp-green: #2ecc71;
+    --grade-patron: #ffd700;
+    --grade-copatron: #ffaa00;
+    --grade-drh: #f5c518;
+    --grade-gerant: #e67e22;
+    --grade-stagiaire: #c0392b;
+}
+
+/* ========================= BODY & FOND ========================= */
+body {
+    font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+    background:
+        radial-gradient(ellipse at 20% 20%, rgba(255, 215, 0, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(255, 170, 0, 0.12) 0%, transparent 60%),
+        linear-gradient(160deg, #0d0d00 0%, #050500 100%);
+    background-attachment: fixed;
+    color: var(--text-light);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Grain léger */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* ========================= NAVBAR ========================= */
+.navbar {
+    position: relative;
+    z-index: 10;
+    background: rgba(26, 26, 0, 0.95);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 40px;
+    border-bottom: 2px solid var(--taxi-yellow);
+    box-shadow: 0 4px 30px rgba(255, 215, 0, 0.3);
+}
+
+.nav-logo {
+    font-family: 'Pacifico', cursive;
+    color: var(--taxi-yellow);
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 2px 2px 8px rgba(0,0,0,0.8);
+}
+
+.nav-links button {
+    background: none;
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    color: var(--text-light);
+    padding: 8px 18px;
+    margin-left: 8px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.25s;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.nav-links button:hover,
+.nav-links button.active {
+    background: linear-gradient(135deg, var(--taxi-yellow), var(--taxi-amber));
+    border-color: transparent;
+    color: #111;
+    box-shadow: 0 0 16px rgba(255, 215, 0, 0.5);
+    transform: translateY(-1px);
+}
+
+#btn-nav-login {
+    border-color: #2ecc71;
+    color: #2ecc71;
+}
+
+/* ========================= TITRES ========================= */
+h1 {
+    font-family: 'Pacifico', cursive;
+    color: var(--taxi-yellow);
+    margin: 0;
+    font-size: 2rem;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 1px 1px 6px rgba(0,0,0,0.8);
+}
+
+h3 {
+    color: var(--taxi-yellow);
+    margin: 0 0 10px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ========================= LAYOUT ========================= */
+.page { animation: fadeIn 0.35s ease; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.header-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.header-buttons { display: flex; gap: 10px; }
+
+.management-grid {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 15px;
+    align-items: start;
+}
+
+.side-panel { display: flex; flex-direction: column; gap: 12px; }
+
+/* ========================= TABLEAUX ========================= */
+.table-container {
+    background: rgba(26, 26, 0, 0.8);
+    backdrop-filter: blur(8px);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+
+th {
+    background: rgba(0, 0, 0, 0.5);
+    color: var(--taxi-gold);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 9px 8px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+
+td {
+    padding: 7px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    background: transparent;
+}
+
+td:last-child { border-bottom: none; }
+
+table input[type="text"],
+table input[type="number"],
+table select {
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    padding: 4px 6px;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 4px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+}
+
+table input:focus, table select:focus {
+    outline: none;
+    border-color: var(--taxi-yellow);
+}
+
+.row-active td { color: var(--text-light); }
+.row-inactive td { color: #443300 !important; font-style: italic; }
+.row-inactive input, .row-inactive select {
+    opacity: 0.25;
+    pointer-events: none;
+    filter: grayscale(1);
+}
+
+.quota-cell {
+    font-weight: bold;
+    font-size: 0.8rem;
+    text-align: center;
+    min-width: 90px;
+}
+
+.nb-employes-card {
+    background: linear-gradient(135deg, var(--taxi-amber), var(--taxi-yellow));
+    color: #111;
+    text-align: center;
+    padding: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
+
+/* ========================= CARDS DASHBOARD ========================= */
+.finance-grid { display: flex; flex-direction: column; gap: 15px; }
+
+.finance-top-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.finance-bottom-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.card-alt {
+    background: rgba(26, 26, 0, 0.8);
+    backdrop-filter: blur(8px);
+    padding: 18px 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    text-align: center;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.card-alt span {
+    font-weight: 700;
+    font-size: 1.7rem;
+    display: block;
+    margin: 8px 0 4px;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.card-alt.primary {
+    background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(39, 174, 96, 0.3));
+    border-color: rgba(46, 204, 113, 0.5);
+    color: #2ecc71;
+}
+
+.card-alt.warning {
+    background: linear-gradient(135deg, rgba(230, 126, 34, 0.2), rgba(211, 84, 0, 0.3));
+    border-color: rgba(230, 126, 34, 0.5);
+    color: #e67e22;
+}
+
+.card-alt.danger {
+    background: linear-gradient(135deg, rgba(192, 57, 43, 0.2), rgba(146, 43, 33, 0.3));
+    border-color: rgba(192, 57, 43, 0.5);
+    color: #e74c3c;
+}
+
+/* ========================= FORM BOX ========================= */
+.form-box {
+    background: rgba(26, 26, 0, 0.8);
+    backdrop-filter: blur(8px);
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+/* ========================= CATALOGUE PRODUITS ========================= */
+.catalogue-box { }
+
+.catalogue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 160px;
+    overflow-y: auto;
+}
+
+.catalogue-list::-webkit-scrollbar { width: 4px; }
+.catalogue-list::-webkit-scrollbar-track { background: transparent; }
+.catalogue-list::-webkit-scrollbar-thumb { background: var(--taxi-amber); border-radius: 4px; }
+
+.catalogue-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 215, 0, 0.15);
+    font-size: 0.88rem;
+}
+
+.catalogue-nom { color: var(--text-light); }
+
+.catalogue-prix {
+    color: var(--taxi-gold);
+    font-weight: 700;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+}
+
+/* ========================= FACTURATION ========================= */
+.billing-grid {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 15px;
+    align-items: start;
+}
+
+.billing-header-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1.5fr 1fr 0.7fr 1.5fr 0.7fr;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    background: linear-gradient(90deg, var(--taxi-amber), var(--taxi-yellow));
+    color: #111;
+    font-weight: 700;
+    text-align: center;
+    padding: 4px 6px;
+    font-size: 0.7rem;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    color: white;
+    padding: 7px 8px;
+    border-radius: 5px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--taxi-yellow);
+}
+
+.billing-action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-validate-facture {
+    background: linear-gradient(135deg, var(--rp-green), #27ae60);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+}
+
+.btn-validate-facture:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.5);
+}
+
+.facture-total-card {
+    background: linear-gradient(135deg, var(--taxi-gold), #c9a200);
+    color: #111;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    font-family: 'Rajdhani', sans-serif;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+/* ========================= BOUTONS ========================= */
+.btn-recruit {
+    background: linear-gradient(135deg, var(--rp-green), #27ae60);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 7px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    box-shadow: 0 3px 10px rgba(46, 204, 113, 0.3);
+}
+
+.btn-recruit:hover { transform: translateY(-2px); }
+
+.btn-reset {
+    background: linear-gradient(135deg, var(--rp-red), #c0392b);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 7px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.btn-reset:hover { transform: translateY(-2px); }
+
+.btn-add-pnj {
+    background: linear-gradient(135deg, var(--taxi-amber), var(--taxi-yellow));
+    color: #111;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+}
+
+.btn-add-pnj:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.5);
+}
+
+.btn-patron-only { }
+
+.action-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+
+/* ========================= MODE EMPLOYÉ ========================= */
+.is-employee .btn-recruit,
+.is-employee .btn-reset,
+.is-employee .btn-add-pnj,
+.is-employee .header-buttons,
+.is-employee .add-pnj-box,
+.is-employee .btn-patron-only {
+    display: none !important;
+}
+
+.is-employee #page-employes input,
+.is-employee #page-employes select,
+.is-employee #page-dashboard input {
+    pointer-events: none;
+    opacity: 0.6;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Le bouton "+ Course" reste accessible en mode employé */
+.is-employee .btn-vente-emp {
+    display: inline-block !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+}
+
+/* ========================= MODAL ========================= */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(6px);
+}
+
+.modal-content {
+    background: linear-gradient(160deg, #1a1a00, #0d0d00);
+    margin: 8% auto;
+    padding: 28px;
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    width: 400px;
+    border-radius: 14px;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(255, 215, 0, 0.2);
+    animation: modalIn 0.25s ease;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(-20px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-content h2 {
+    font-family: 'Pacifico', cursive;
+    color: var(--taxi-yellow);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+
+.modal-content label {
+    color: #ccc;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.modal-content input,
+.modal-content select {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    color: white;
+    border-radius: 6px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.modal-content input:focus,
+.modal-content select:focus {
+    outline: none;
+    border-color: var(--taxi-yellow);
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    color: #888;
+    font-size: 26px;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.close:hover { color: var(--taxi-yellow); }
+
+/* ========================= SCROLLBAR GLOBALE ========================= */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--taxi-amber); border-radius: 6px; }
+
+/* ========================= PAGE RECETTES (TRAJETS) ========================= */
+.recettes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+.recette-card {
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    border-radius: 14px;
+    padding: 18px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+}
+
+.recette-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255, 215, 0, 0.15);
+}
+
+.recette-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.recette-emoji {
+    font-size: 2rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.recette-nom {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text-light);
+    margin-bottom: 3px;
+}
+
+.recette-edit-btn {
+    background: rgba(255, 215, 0, 0.15);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    color: var(--taxi-yellow);
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.recette-edit-btn:hover {
+    background: rgba(255, 215, 0, 0.35);
+    color: #111;
+}
+
+.recette-delete-btn {
+    background: rgba(231, 76, 60, 0.15);
+    border: 1px solid rgba(231, 76, 60, 0.4);
+    color: var(--rp-red);
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 4px 8px;
+    font-size: 0.78rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.recette-delete-btn:hover {
+    background: rgba(231, 76, 60, 0.35);
+    color: white;
+}
+
+.recette-ingrs-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.recette-ingrs {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.recette-ingr {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 6px;
+    border-left: 3px solid rgba(255, 215, 0, 0.4);
+}
+
+.recette-ingr-qte {
+    background: rgba(255, 170, 0, 0.25);
+    color: var(--taxi-cyan);
+    font-weight: 700;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    padding: 1px 7px;
+    border-radius: 10px;
+    min-width: 28px;
+    text-align: center;
+}
+
+.recette-ingr-nom {
+    color: var(--text-light);
+    font-size: 0.88rem;
+}
+
+/* Edit options modal */
+.edit-ingr-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+}
+
+/* Billing top row layout */
+.billing-top-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.billing-add-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.billing-main-col {
+    min-width: 0;
+}
+
+.btn-add-panier {
+    background: linear-gradient(135deg, var(--taxi-amber), var(--taxi-yellow));
+    color: #111;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    transition: all 0.2s;
+    height: 36px;
+}
+
+.btn-add-panier:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+}
+
+.panier-empty {
+    text-align: center;
+    color: #555;
+    font-style: italic;
+    padding: 16px;
+    font-size: 0.85rem;
+}
+
+/* Hide edit/delete btns in employee mode */
+.is-employee .recette-edit-btn,
+.is-employee .recette-delete-btn {
+    display: none !important;
+}
+
+/* ========================= FIX DROPDOWNS ========================= */
+select option {
+    background: #1a1a00;
+    color: #fff8dc;
+}
+
+select option:hover,
+select option:focus,
+select option:checked {
+    background: linear-gradient(135deg, #ffaa00, #ffd700) !important;
+    color: #111 !important;
+}
+
+/* Fix général pour tous les selects */
+select {
+    color: #fff8dc !important;
+}
+
+/* ========================= PRIX FACTURATION ========================= */
+.prix-patron-only {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.prix-employee-display {
+    display: none;
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,215,0,0.2);
+    color: var(--taxi-gold);
+    padding: 7px 8px;
+    border-radius: 5px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: not-allowed;
+}
+
+/* En mode employé : cacher l'input, montrer le badge */
+.is-employee .prix-patron-only {
+    display: none !important;
+}
+
+.is-employee .prix-employee-display {
+    display: block !important;
+}
+
+/* ========================= STOCKS ========================= */
+.stocks-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+@media (max-width: 800px) {
+    .stocks-layout { grid-template-columns: 1fr; }
+}
+
+.stocks-col {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,215,0,0.15);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.stocks-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: rgba(255,215,0,0.08);
+    border-bottom: 1px solid rgba(255,215,0,0.15);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+}
+
+.stocks-badge {
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.stocks-list {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 520px;
+    overflow-y: auto;
+}
+
+/* Stock ingredient rows */
+.stock-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.02);
+    transition: background 0.2s;
+}
+.stock-row:hover { background: rgba(255,255,255,0.05); }
+
+.stock-row.stock-empty {
+    border-color: rgba(231,76,60,0.35);
+    background: rgba(231,76,60,0.07);
+}
+.stock-row.stock-low {
+    border-color: rgba(255,215,0,0.3);
+    background: rgba(255,215,0,0.05);
+}
+.stock-row.stock-ok {
+    border-color: rgba(46,204,113,0.2);
+}
+
+.stock-dot { font-size: 0.75rem; flex-shrink: 0; }
+
+.stock-ingr-nom {
+    flex: 1;
+    color: var(--text-light);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.stock-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.stock-qte {
+    min-width: 30px;
+    text-align: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--taxi-cyan);
+}
+
+.stock-btn {
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    transition: background 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.stock-btn-minus {
+    background: rgba(231,76,60,0.25);
+    color: var(--rp-red);
+}
+.stock-btn-minus:hover { background: rgba(231,76,60,0.5); }
+.stock-btn-plus {
+    background: rgba(46,204,113,0.2);
+    color: #2ecc71;
+}
+.stock-btn-plus:hover { background: rgba(46,204,113,0.45); }
+
+.stock-input {
+    width: 52px;
+    padding: 4px 6px;
+    background: rgba(255,255,255,0.07);
+    color: var(--taxi-cyan);
+    border: 1px solid rgba(127,255,212,0.3);
+    border-radius: 5px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* En mode employé : cacher les contrôles de modif */
+.is-employee .stock-btn,
+.is-employee .stock-input {
+    display: none !important;
+}
+
+/* Courses par trajet */
+.stock-vente-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,215,0,0.12);
+    background: rgba(255,255,255,0.02);
+    transition: background 0.2s;
+}
+.stock-vente-row:hover { background: rgba(255,215,0,0.06); }
+
+.stock-vente-emoji { font-size: 1.2rem; flex-shrink: 0; }
+
+.stock-vente-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.stock-vente-nom {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+
+.stock-vente-bar-wrap {
+    height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.stock-vente-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--taxi-amber), var(--taxi-yellow));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    min-width: 2px;
+}
+
+.stock-vente-count {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--taxi-gold);
+    flex-shrink: 0;
+    min-width: 50px;
+    text-align: right;
+}
